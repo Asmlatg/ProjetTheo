@@ -2,7 +2,7 @@ export const questions = [
   {
     year: "2010",
     event: "Victoires de la musique",
-    text: "Lors des Victoires de la musique, quel chanteur français, interprète de « Gaby oh Gaby », est récompensé à titre posthume un an après sa mort ?",
+    text: "Pour la captation d’un concert à l’Olympia, Fabien Raymond reçoit la Victoire du meilleur DVD musical. Quel chanteur, interprète de « Gaby oh Gaby », est ainsi honoré à titre posthume ?",
     answers: [
       "Serge Gainsbourg",
       "Alain Bashung",
@@ -14,7 +14,7 @@ export const questions = [
   {
     year: "1940",
     event: "Oscar d’honneur",
-    text: "Quel acteur américain, à l’affiche du « Voleur de Bagdad » en 1924, reçoit un Oscar d’honneur ?",
+    text: "À l’affiche du « Voleur de Bagdad » (1924), quel acteur américain reçoit un Oscar d’honneur à titre posthume ?",
     answers: [
       "Charlie Chaplin",
       "Douglas Fairbanks",
@@ -26,7 +26,7 @@ export const questions = [
   {
     year: "1959",
     event: "Prix Strega",
-    text: "Quel écrivain italien, récompensé par le prix Strega pour son roman « Le Guépard », est honoré ?",
+    text: "Récompensé à titre posthume pour « Le Guépard », quel écrivain italien reçoit le prix Strega ?",
     answers: [
       "Italo Calvino",
       "Umberto Eco",
@@ -38,7 +38,7 @@ export const questions = [
   {
     year: "2023",
     event: "Prix Sakharov",
-    text: "À quelle étudiante iranienne, décédée à 22 ans, le prix Sakharov a-t-il été décerné par le Parlement européen ?",
+    text: "Décédée à 22 ans, cette jeune Iranienne partage le prix Sakharov avec le mouvement « Femme, Vie, Liberté ». Quel est son nom ?",
     answers: [
       "Narges Mohammadi",
       "Jina Mahsa Amini",
@@ -50,7 +50,7 @@ export const questions = [
   {
     year: "2013",
     event: "Grammy Awards",
-    text: "Quel virtuose indien du sitar, disparu peu de temps auparavant, est récompensé lors de la 55e cérémonie des Grammy Awards ?",
+    text: "Disparu quelques semaines plus tôt, quel maître indien du sitar est récompensé pour « The Living Room Sessions Part 1 » lors de la 55e cérémonie des Grammy Awards ?",
     answers: [
       "Ravi Shankar",
       "Anoushka Shankar",
@@ -62,7 +62,7 @@ export const questions = [
   {
     year: "2012",
     event: "Grammy à titre posthume",
-    text: "À quel informaticien américain a-t-on décerné un Grammy à titre posthume pour ses créations ayant révolutionné l’industrie musicale ?",
+    text: "Quel cofondateur d’Apple reçoit à titre posthume le Grammy Trustees Award pour sa contribution à l’industrie musicale ?",
     answers: [
       "Bill Gates",
       "Steve Wozniak",
