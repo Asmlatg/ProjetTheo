@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, RotateCcw, Trophy } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -10,7 +9,6 @@ import bravoVideo from "./assets/bravo-h264.mp4";
 import fortVideo from "./assets/fort-h264.mp4";
 import ouiitheooVideo from "./assets/ouiitheoo-h264.mp4";
 
-const durationOptions = [30, 60, 90, 120];
 const celebrationVideos = [
   applaudirVideo,
   bravoVideo,
@@ -18,21 +16,12 @@ const celebrationVideos = [
   ouiitheooVideo,
 ];
 
-function formatTime(seconds) {
-  const minutes = Math.floor(seconds / 60);
-  const remainingSeconds = seconds % 60;
-  return `${String(minutes).padStart(2, "0")}:${String(remainingSeconds).padStart(2, "0")}`;
-}
-
 function getAnswerCountLabel(count) {
   return `${count} bonne${count === 1 ? "" : "s"} réponse${count === 1 ? "" : "s"}`;
 }
 
 function App() {
   const [screen, setScreen] = useState("intro");
-  const [duration, setDuration] = useState(60);
-  const [timeRemaining, setTimeRemaining] = useState(60);
-  const [endTime, setEndTime] = useState(0);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [correctAnswers, setCorrectAnswers] = useState(0);
   const [answeredQuestions, setAnsweredQuestions] = useState(0);
@@ -46,20 +35,6 @@ function App() {
   const isLastQuestion = currentQuestion === questions.length - 1;
   const answerIsCorrect =
     selectedAnswer !== null && selectedAnswer === question.correct;
-
-  useEffect(() => {
-    if (screen !== "game" || !endTime) return undefined;
-
-    const updateTime = () => {
-      const remaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
-      setTimeRemaining(remaining);
-      if (remaining === 0) setScreen("result");
-    };
-
-    updateTime();
-    const intervalId = window.setInterval(updateTime, 200);
-    return () => window.clearInterval(intervalId);
-  }, [screen, endTime]);
 
   useEffect(() => {
     if (screen !== "game") return;
@@ -94,24 +69,16 @@ function App() {
   }, [screen, selectedAnswer, question]);
 
   function startGame() {
-    const startsAt = Date.now();
     setCurrentQuestion(0);
     setCorrectAnswers(0);
     setAnsweredQuestions(0);
     setSelectedAnswer(null);
     setCelebrationVideo(null);
-    setTimeRemaining(duration);
-    setEndTime(startsAt + duration * 1000);
     setScreen("game");
   }
 
   function chooseAnswer(answerIndex) {
     if (screen !== "game" || selectedAnswer !== null) return;
-    if (Date.now() >= endTime) {
-      setTimeRemaining(0);
-      setScreen("result");
-      return;
-    }
 
     setSelectedAnswer(answerIndex);
     setAnsweredQuestions((count) => count + 1);
@@ -138,7 +105,6 @@ function App() {
     setScreen("intro");
     setSelectedAnswer(null);
     setCelebrationVideo(null);
-    setTimeRemaining(duration);
   }
 
   return (
@@ -175,26 +141,9 @@ function App() {
               <p className="theme-label">THÈME DU JOUR</p>
               <p className="theme-title">Récompensé à titre posthume</p>
               <p className="intro-copy">
-                Six questions, un chrono et votre culture générale. Choisissez la
-                bonne réponse avant que le temps ne s’écoule !
+                Six questions et votre culture générale. Choisissez la bonne
+                réponse pour chaque question !
               </p>
-              <div className="game-settings">
-                <label htmlFor="duration-select">Durée de la partie</label>
-                <div className="select-wrap">
-                  <select
-                    id="duration-select"
-                    value={duration}
-                    onChange={(event) => setDuration(Number(event.target.value))}
-                  >
-                    {durationOptions.map((option) => (
-                      <option key={option} value={option}>
-                        {option === 120 ? "2 minutes" : `${option} secondes`}
-                      </option>
-                    ))}
-                  </select>
-                  <span aria-hidden="true">⌄</span>
-                </div>
-              </div>
               <Button
                 className="button button-primary"
                 onClick={startGame}
@@ -212,19 +161,7 @@ function App() {
             <div className="screen game-screen">
               <div className="game-topline">
                 <span className="round-label">QUESTION POUR UN CHAMPION</span>
-                <Badge
-                  className={`timer ${timeRemaining <= 10 ? "is-low" : ""}`}
-                  variant="outline"
-                  aria-label={`${timeRemaining} secondes restantes`}
-                >
-                  {formatTime(timeRemaining)}
-                </Badge>
               </div>
-              <Progress
-                aria-label="Temps restant"
-                className={`timer-progress ${timeRemaining <= 10 ? "is-low" : ""}`}
-                value={(timeRemaining / duration) * 100}
-              />
               <div className="question-meta">
                 <span>
                   QUESTION {currentQuestion + 1} / {questions.length}
@@ -371,8 +308,7 @@ function App() {
       <footer className="footer">
         <span>FAITES APPEL À VOTRE MÉMOIRE</span>
         <span>
-          6 QUESTIONS <i aria-hidden="true">·</i> 1 CHRONO <i aria-hidden="true">·</i>{" "}
-          À VOUS DE JOUER
+          6 QUESTIONS <i aria-hidden="true">·</i> À VOUS DE JOUER
         </span>
       </footer>
     </main>
