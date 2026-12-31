@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { questions } from "./questions.js";
-import applaudirVideo from "./assets/applaudir.mp4";
-import bravoVideo from "./assets/bravo.mp4";
-import fortVideo from "./assets/fort.mp4";
-import ouiitheooVideo from "./assets/ouiitheoo.mp4";
+import applaudirVideo from "./assets/applaudir-h264.mp4";
+import bravoVideo from "./assets/bravo-h264.mp4";
+import fortVideo from "./assets/fort-h264.mp4";
+import ouiitheooVideo from "./assets/ouiitheoo-h264.mp4";
 
 const durationOptions = [30, 60, 90, 120];
 const celebrationVideos = [
