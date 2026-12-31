@@ -533,6 +533,14 @@ h1 span {
   color: var(--red);
 }
 
+.correct-answer-video {
+  display: block;
+  width: min(100%, 480px);
+  max-height: 320px;
+  margin: 16px auto 0;
+  background: #000;
+}
+
 .next-button {
   min-height: 40px;
   margin-top: 9px;
@@ -591,6 +599,14 @@ h1 span {
   color: #d0def1;
   font-size: 13px;
   line-height: 1.8;
+}
+
+.result-message p {
+  margin: 0;
+}
+
+.result-message p + p {
+  margin-top: 12px;
 }
 
 .footer {

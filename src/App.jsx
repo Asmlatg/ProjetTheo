@@ -5,14 +5,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { questions } from "./questions.js";
-
-const resultMessages = {
-  success: "Bravo, quelle belle mémoire ! Tu as relevé le défi avec brio.",
-  tryAgain:
-    "Bien joué d’avoir tenté le défi ! Une autre partie te permettra peut-être de décrocher plus de bonnes réponses.",
-};
+import applaudirVideo from "./assets/applaudir.mp4";
+import bravoVideo from "./assets/bravo.mp4";
+import fortVideo from "./assets/fort.mp4";
+import ouiitheooVideo from "./assets/ouiitheoo.mp4";
 
 const durationOptions = [30, 60, 90, 120];
+const celebrationVideos = [
+  applaudirVideo,
+  bravoVideo,
+  fortVideo,
+  ouiitheooVideo,
+];
 
 function formatTime(seconds) {
   const minutes = Math.floor(seconds / 60);
@@ -33,6 +37,7 @@ function App() {
   const [correctAnswers, setCorrectAnswers] = useState(0);
   const [answeredQuestions, setAnsweredQuestions] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [celebrationVideo, setCelebrationVideo] = useState(null);
   const answerRefs = useRef([]);
   const nextButtonRef = useRef(null);
 
@@ -94,6 +99,7 @@ function App() {
     setCorrectAnswers(0);
     setAnsweredQuestions(0);
     setSelectedAnswer(null);
+    setCelebrationVideo(null);
     setTimeRemaining(duration);
     setEndTime(startsAt + duration * 1000);
     setScreen("game");
@@ -111,6 +117,10 @@ function App() {
     setAnsweredQuestions((count) => count + 1);
     if (answerIndex === question.correct) {
       setCorrectAnswers((count) => count + 1);
+      const randomIndex = Math.floor(Math.random() * celebrationVideos.length);
+      setCelebrationVideo(celebrationVideos[randomIndex]);
+    } else {
+      setCelebrationVideo(null);
     }
   }
 
@@ -121,11 +131,13 @@ function App() {
     }
     setCurrentQuestion((index) => index + 1);
     setSelectedAnswer(null);
+    setCelebrationVideo(null);
   }
 
   function restartGame() {
     setScreen("intro");
     setSelectedAnswer(null);
+    setCelebrationVideo(null);
     setTimeRemaining(duration);
   }
 
@@ -273,6 +285,16 @@ function App() {
                       ? "Bonne réponse !"
                       : `La bonne réponse était : ${question.answers[question.correct]}.`}
                   </div>
+                  {answerIsCorrect && celebrationVideo && (
+                    <video
+                      aria-label="Vidéo de célébration"
+                      autoPlay
+                      className="correct-answer-video"
+                      controls
+                      playsInline
+                      src={celebrationVideo}
+                    />
+                  )}
                   <Button
                     ref={nextButtonRef}
                     className="button button-primary next-button"
@@ -303,9 +325,37 @@ function App() {
                 {correctAnswers} / {questions.length}{" "}
                 {getAnswerCountLabel(correctAnswers).replace(/^\d+\s/, "")}
               </p>
-              <p className="result-message">
-                {passed ? resultMessages.success : resultMessages.tryAgain}
-              </p>
+              {passed ? (
+                <div className="result-message">
+                  <p>
+                    Je savais que tu l'avais en toi !
+                  </p>
+                  <p>
+                    C'est pourquoi j'ai pris les choses en main et décidé de te
+                    réinscrire officiellement à l'émission pour la prochaine
+                    session, le 20 mars 2027 à Laroque-des-Albères.
+                  </p>
+                  <p>Tu seras officiellement le candidat n° 109503.</p>
+                  <p>
+                    On croit tous en toi. Ne nous déçois pas cette fois
+                    !
+                  </p>
+                </div>
+              ) : (
+                <div className="result-message">
+                  <p>
+                    Cette fois, ce n'est pas la bonne, mais tu feras mieux le 20
+                    mars 2027 à Laroque-des-Albères !
+                  </p>
+                  <p>
+                    J'ai donc pris les choses en main et décidé de te réinscrire
+                    officiellement à l'émission, parce que je sais que tu l'as
+                    en toi !
+                  </p>
+                  <p>Tu seras officiellement le candidat n° 109503.</p>
+                  <p>On croit tous en toi. Ne nous déçois pas cette fois !</p>
+                </div>
+              )}
               <Button
                 className="button button-primary"
                 onClick={restartGame}
